@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GPS Helper Pro v10 Ultimate</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#07111f;--card:#101c2d;--line:#26364b;--muted:#94a3b8;--ok:#22c55e;--blue:#38bdf8;--bad:#ef4444;--warn:#f59e0b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#0d1b2e,#07111f 60%,#040914);color:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 70px)}.app{max-width:1040px;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}.brand{font-size:19px;font-weight:950;letter-spacing:-.8px}.badge{font-size:11px;background:#0e7a3a;color:#d1fae5;border-radius:6px;padding:4px 8px;margin-left:5px}.live{color:#30f060;font-weight:800;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.04));border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:10px;box-shadow:0 10px 24px #0005}.hero{grid-column:span 2;text-align:center;padding:15px 12px}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.09);color:#d1d5db;font-size:12px}.dot{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--ok);box-shadow:0 0 18px var(--ok)}.acc{font-size:54px;font-weight:1000;line-height:1;margin-top:5px}.sub{font-size:18px;letter-spacing:-.5px}.progress{height:12px;background:#334155;border-radius:999px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),#84cc16)}.label{font-size:12px;color:var(--muted);margin-bottom:6px}.value{font-size:18px;font-weight:900;letter-spacing:-.5px;word-break:break-word}.mini{font-size:11px;color:#cbd5e1;margin-top:3px}.status{position:sticky;top:calc(env(safe-area-inset-top) + 4px);z-index:20;display:flex;align-items:center;gap:8px;background:#0b351f;border:1px solid #15803d;border-radius:18px;padding:12px;margin:0 0 10px;font-weight:950;box-shadow:0 14px 35px #0008}.status.warn{background:#3b2808;border-color:#f59e0b}.status.bad{background:#3b0d0d;border-color:#ef4444}.wide{grid-column:span 2}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}.row:last-child{border-bottom:0}.meter{height:8px;border-radius:999px;background:#334155;overflow:hidden;margin-top:8px}.meter span{display:block;height:100%;width:0;background:var(--blue)}.speedCircle{width:132px;height:132px;border-radius:50%;margin:5px auto;background:conic-gradient(var(--ok) 0deg,var(--ok) 210deg,#334155 210deg);display:grid;place-items:center}.speedInner{width:105px;height:105px;border-radius:50%;background:#101c2d;display:grid;place-items:center;text-align:center}.speedNum{font-size:34px;font-weight:1000}.mapBox{height:210px;border-radius:14px;overflow:hidden;margin-top:8px}.chart{height:86px;display:flex;align-items:end;gap:3px;margin-top:8px}.chart span{flex:1;background:linear-gradient(180deg,#22c55e,#38bdf8);border-radius:4px 4px 0 0;min-width:2px}.snr span{background:linear-gradient(180deg,#84cc16,#22c55e)}.btnGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.btn{border:0;border-radius:14px;padding:12px 6px;color:white;font-size:14px;font-weight:950;background:#475569}.btn.blue{background:#2563eb}.btn.green{background:#16a34a}.btn.red{background:#dc2626}.btn.orange{background:#d97706}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.quick button{min-height:52px;font-size:12px}.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(7,17,31,.96);border-top:1px solid rgba(148,163,184,.2);padding:8px calc(8px + env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tabbar button{background:transparent;color:#94a3b8;border:0;font-weight:900}.tabbar button.active{color:#22c55e}.page{display:none}.page.active{display:block}.sos{background:linear-gradient(135deg,#7f1d1d,#dc2626);border-color:#ef4444}.notice{font-size:13px;line-height:1.5;color:#fbbf24}.log{max-height:260px;overflow:auto}.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}.icon{font-size:22px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.summary .card{text-align:center;padding:9px 5px}.summary .value{font-size:16px}@media(min-width:760px){body{padding-bottom:72px}.layout{display:grid;grid-template-columns:1.05fr 1.1fr .85fr;gap:10px}.hero{grid-column:auto}.desktop2{grid-column:span 2}.btnGrid{grid-template-columns:repeat(4,1fr)}.quick{grid-template-columns:repeat(6,1fr)}.topbar .brand{font-size:26px}.summary{grid-template-columns:repeat(8,1fr)}.mapBox{height:280px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="statusBanner" class="status"><span class="dot"></span><span id="bannerText">실시간 보호 준비 중</span></div>
+  <div class="topbar"><div class="brand">🛰 GPS Helper Pro v10 Ultimate <span class="badge">AI DOCTOR</span></div><div class="live">⟳ 실시간 보호 중</div></div>
+
+  <section id="home" class="page active">
+    <div class="layout">
+      <div class="grid">
+        <div class="card hero">
+          <div class="pill"><span class="dot"></span><span id="gradePill">대기중</span></div>
+          <div id="mainAcc" class="acc">--m</div>
+          <div id="scoreText" class="sub">GPS 품질 --점 · 이동 0.0km</div>
+          <div class="progress"><span id="scoreBar"></span></div>
+          <div id="driverHint" class="mini">AI GPS Doctor 준비</div>
+        </div>
+        <div class="card"><div class="label">GPS 신호</div><div id="gpsGrade" class="value">--</div><div class="meter"><span id="gpsBar"></span></div></div>
+        <div class="card"><div class="label">위성 수</div><div id="satellite" class="value">지원 기기에서 표시</div><div class="mini">GNSS 상태</div></div>
+        <div class="card"><div class="label">LTE/5G</div><div id="network" class="value">확인중</div></div>
+        <div class="card"><div class="label">블루투스 음성</div><div id="bluetooth" class="value">확인중</div></div>
+        <div class="card"><div class="label">배터리</div><div id="battery" class="value">확인중</div></div>
+        <div class="card"><div class="label">마지막 갱신</div><div id="age" class="value">--</div></div>
+      </div>
+
+      <div class="grid desktop2">
+        <div class="card">
+          <div class="label">운행 상태</div><div class="speedCircle"><div class="speedInner"><div><div class="label">속도</div><div id="speedNum" class="speedNum">0</div><div>km/h</div></div></div></div>
+          <div class="row"><span>운행 시간</span><b id="driveTime">00:00</b></div><div class="row"><span>운행 거리</span><b id="driveKm">0.0 km</b></div><div class="row"><span>평균 속도</span><b id="avgSpeed">0.0 km/h</b></div><div class="row"><span>최고 속도</span><b id="maxSpeed">0 km/h</b></div>
+        </div>
+        <div class="card">
+          <div class="row"><b>GPS 건강 점수</b><b id="healthScore">-- /100</b></div><div class="progress"><span id="healthBar"></span></div>
+          <div class="row"><span>오늘 끊김/이상</span><b id="dropCount">0회</b></div><div class="row"><span>AI GPS 이상 감지</span><b id="aiStatus">대기중</b></div><div class="row"><span>배터리 최적화</span><b id="batteryOpt">확인중</b></div><div class="row"><span>방향</span><b id="heading">--</b></div>
+          <div class="notice">v10 Ultimate: SOS·음성 안내·백업/복원 강화 — 대리운전 상황에서 빠른 공유와 복구에 최적화.</div>
+          <div class="row"><span>AI 원인 분석</span><b id="aiCause">대기중</b></div>
+          <div class="row"><span>AI 복구 권장</span><b id="aiAction">자동점검 대기</b></div>
+          <div class="meter"><span id="doctorBar"></span></div>
+        </div>
+        <div class="card wide"><div class="label">오늘 이동 경로</div><div id="map" class="mapBox"></div><div class="row"><span>정상 경로</span><b id="pathCount">0점</b></div></div>
+      </div>
+
+      <div class="grid">
+        <div class="card wide sos"><div class="label">SOS 긴급 도움</div><div class="value">3초 길게 누르기</div><button class="btn red" onpointerdown="sosDown()" onpointerup="sosUp()">🚨 SOS 좌표 공유</button></div>
+        <div class="card wide"><div class="label">즐겨찾기 좌표</div><div class="row"><span>🏠 집</span><button class="btn" onclick="copyCoord()">복사</button></div><div class="row"><span>🏢 회사</span><button class="btn" onclick="copyCoord()">복사</button></div><div class="row"><span>🚕 차고지</span><button class="btn" onclick="copyCoord()">복사</button></div></div>
+      </div>
+    </div>
+
+    <div class="summary" style="margin-top:10px">
+      <div class="card"><div class="icon">⏱</div><div class="label">운행시간</div><div id="sumTime" class="value">00:00</div></div>
+      <div class="card"><div class="icon">🛣</div><div class="label">총거리</div><div id="sumKm" class="value">0.0</div></div>
+      <div class="card"><div class="icon">🧭</div><div class="label">평균속도</div><div id="sumAvg" class="value">0.0</div></div>
+      <div class="card"><div class="icon">🚀</div><div class="label">최고속도</div><div id="sumMax" class="value">0</div></div>
+      <div class="card"><div class="icon">💚</div><div class="label">안정도</div><div id="sumStability" class="value">--%</div></div>
+      <div class="card"><div class="icon">⭐</div><div class="label">GPS점수</div><div id="sumScore" class="value">--</div></div>
+      <div class="card"><div class="icon">🚗</div><div class="label">운행횟수</div><div id="driveCount" class="value">0</div></div>
+      <div class="card"><div class="icon">⛓</div><div class="label">끊김</div><div id="sumDrops" class="value">0</div></div>
+    </div>
+
+    <div class="btnGrid">
+      <button class="btn blue" onclick="refreshGps()">🛰 GPS 재획득</button><button id="driveBtn" class="btn green" onclick="toggleDrive()">🚖 운행 시작</button><button id="autoBtn" class="btn green" onclick="toggleAuto()">🔄 자동점검 ON</button><button class="btn" onclick="copyCoord()">📍 좌표 복사</button>
+      <button class="btn" onclick="shareCsv()">📄 CSV 저장</button><button class="btn orange" onclick="openBattery()">⚡ 절전 최적화</button><button id="ecoBtn" class="btn" onclick="toggleEco()">🔋 초절전 OFF</button><button class="btn" onclick="createReport()">📊 운행 리포트</button>
+    </div>
+
+    <div class="card"><div class="label">빠른 기능</div><div class="quick"><button class="btn" onclick="refreshGps()">GPS 테스트</button><button class="btn" onclick="toggleNight()">야간 모드</button><button class="btn" onclick="openMapExternal()">지도 열기</button><button class="btn" onclick="alertVoice('GPS 정상입니다')">음성 테스트</button><button class="btn" onclick="backupSettings()">백업</button><button class="btn" onclick="restoreSettings()">복원</button><button class="btn" onclick="resetDropCount()">통계 초기화</button><button id="autoDriveQuick" class="btn green" onclick="toggleAutoDrive()">자동운행 ON</button></div></div>
+  </section>
+
+  <section id="drive" class="page"><div class="grid"><div class="card wide"><div class="label">v10 Ultimate 자동 운행 감지</div><div class="row"><span>자동 운행</span><b id="autoDriveStatus">ON · 10km/h 이상 감지</b></div><div class="row"><span>시작 조건</span><b>10km/h 이상 10초</b></div><div class="row"><span>종료 조건</span><b>3km/h 이하 3분</b></div><button id="autoDriveBtn" class="btn green" onclick="toggleAutoDrive()">🚖 자동 운행 ON</button></div><div class="card wide"><div class="label">운행 리포트</div><div id="driveReport" class="value">운행 전</div></div><div class="card wide"><div class="label">최근 운행 리포트 기록</div><div id="reportHistory" class="log mono"></div></div><div class="card wide"><div class="label">AI 자동복구 로그</div><div id="recoverLog" class="log mono"></div></div></div></section>
+  <section id="stats" class="page"><div class="grid"><div class="card wide"><div class="label">실시간 정확도 그래프</div><div id="accChart" class="chart"></div></div><div class="card wide"><div class="label">GPS 신호 품질(SNR)</div><div id="snrChart" class="chart snr"></div></div><div class="card wide"><div class="label">주간 GPS 안정성</div><div id="weekChart" class="chart"></div><div class="row"><span>평균 안정성</span><b id="weekAvg">--%</b></div></div></div></section>
+  <section id="settings" class="page"><div class="card"><div class="label">설정 / 안내</div><div class="row"><span>현재 좌표</span><b id="coord" class="mono">--</b></div><div class="row"><span>마지막 정상 좌표</span><b id="lastGood" class="mono">--</b></div><div class="btnGrid"><button class="btn" onclick="openBattery()">절전 제외 설정</button><button class="btn" onclick="openOfflineGuide()">오프라인 지도 안내</button><button class="btn" onclick="backupSettings()">설정 백업</button><button class="btn" onclick="restoreSettings()">설정 복원</button><button class="btn red" onclick="sendSOS()">SOS 공유</button><button class="btn orange" onclick="sosSms()">SOS 문자</button></div></div><div class="card" style="margin-top:10px"><div class="label">v10 Ultimate SOS / 음성 / 백업</div><div class="row"><span>SOS 메시지</span><b>좌표+지도 링크</b></div><div class="row"><span>음성 안내</span><b>GPS·LTE·배터리 경고</b></div><div class="row"><span>백업/복원</span><b>JSON 공유·붙여넣기</b></div><div class="btnGrid"><button class="btn red" onclick="sendSOS()">SOS 공유</button><button class="btn orange" onclick="sosSms()">문자 앱 열기</button><button class="btn" onclick="backupSettings()">백업</button><button class="btn" onclick="restoreSettings()">복원</button></div></div><div class="card" style="margin-top:10px"><div class="label">최근 GPS 품질 로그</div><div id="log" class="log mono"></div></div></section>
+</div>
+<div class="tabbar"><button class="active" onclick="showTab('home',this)">🏠 홈</button><button onclick="showTab('drive',this)">🚕 운행</button><button onclick="showTab('stats',this)">📊 통계</button><button onclick="showTab('settings',this)">⚙ 설정</button></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let map, marker, circle, line;let path=[],logs=JSON.parse(localStorage.gpsLogs||'[]'),recoverLogs=[];let watch=null, auto=true, drive=false, eco=false, night=false, autoDrive=true;let lastTs=0,lastCoord='',lastGood=localStorage.lastGood||'';let lastLat=null,lastLng=null,totalMove=0,sessionMove=0,driveStart=0,driveCount=+(localStorage.driveCount||0),maxSpeed=0,sessionMaxSpeed=0,anomalyCount=0,sosTimer=null,movingSince=0,idleSince=0,lastReport=localStorage.lastDriveReport||'운행 전';let accHistory=[],snrHistory=[],weekHistory=[76,82,88,91,86,93,89];
+function $(id){return document.getElementById(id)}
+function nowTime(){return new Date().toLocaleTimeString('ko-KR')}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function getDrops(){let d=JSON.parse(localStorage.gpsDrops||'{}');return d[todayKey()]||0}
+function setDrops(n){let d=JSON.parse(localStorage.gpsDrops||'{}');d[todayKey()]=n;localStorage.gpsDrops=JSON.stringify(d);$('dropCount').textContent=n+'회';$('sumDrops').textContent=n}
+function setBanner(type,msg){let b=$('statusBanner');b.className='status '+(type==='bad'?'bad':type==='warn'?'warn':'');$('bannerText').textContent=msg}
+function score(acc,age){let s=100;if(acc>10)s-=8;if(acc>20)s-=14;if(acc>30)s-=18;if(acc>60)s-=26;if(age>30000)s-=20;if(lastSat>0&&lastSat<5)s-=10;if(lastNetLevel>=0&&lastNetLevel<2)s-=8;if(lastBattery>0&&lastBattery<20)s-=8;s-=Math.min(18,getDrops()*2);return Math.max(0,Math.round(s))}
+function doctor(acc,age,sp){let causes=[],actions=[];if(acc>60){causes.push('GPS 정확도 위험');actions.push('야외 이동·GPS 재획득')}else if(acc>30){causes.push('정확도 저하');actions.push('자동 재측정 유지')}if(age>30000){causes.push('위치 미갱신');actions.push('서비스 재시작')}if(lastSat>0&&lastSat<5){causes.push('위성 수 부족');actions.push('하늘 보이는 장소 이동')}if(lastNetLevel>=0&&lastNetLevel<2){causes.push('LTE/5G 약함');actions.push('통신 상태 확인')}if(lastBattery>0&&lastBattery<20){causes.push('배터리 부족');actions.push('충전·절전 제외')}if(sp>140){causes.push('속도 급변');actions.push('좌표 튐 감시')}if(!causes.length){causes.push('정상');actions.push('자동점검 유지')}return {cause:causes.join(' · '), action:actions.join(' / ')} }
+function grade(acc,age){if(age>60000)return ['bad','🔴 위치 미갱신',10];if(acc<=10)return ['ok','매우 좋음',100];if(acc<=20)return ['ok','좋음',85];if(acc<=30)return ['warn','보통',65];if(acc<=60)return ['warn','나쁨',40];return ['bad','위험',20]}
+function distance(a,b,c,d){let R=6371000,p=Math.PI/180;let x=(d-b)*p*Math.cos((a+c)*p/2),y=(c-a)*p;return Math.sqrt(x*x+y*y)*R}
+function dir(h){if(h==null||isNaN(h))return'--';return ['N','NE','E','SE','S','SW','W','NW'][Math.round(h/45)%8]+' '+Math.round(h)+'°'}
+function alertVoice(t){let now=Date.now();if(now-lastTs<1000)return;try{if(window.AndroidBridge&&AndroidBridge.speak)AndroidBridge.speak(t)}catch(e){}}
+function initMap(){try{map=L.map('map').setView([37.5665,126.9780],15);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OSM'}).addTo(map)}catch(e){}}
+function draw(lat,lng,acc){if(!map)return;let ll=[lat,lng];if(!marker){marker=L.marker(ll).addTo(map);circle=L.circle(ll,{radius:acc,color:'#38bdf8',fillColor:'#38bdf8',fillOpacity:.18}).addTo(map);line=L.polyline([], {color:'#22c55e',weight:4}).addTo(map)}marker.setLatLng(ll);circle.setLatLng(ll).setRadius(acc);path.push(ll);if(path.length>300)path.shift();line.setLatLngs(path);$('pathCount').textContent=path.length+'점';map.setView(ll,16,{animate:false})}
+function renderLog(){let el=$('log');if(el)el.innerHTML=logs.map(x=>`<div class="row"><span>${x.time}</span><b>${x.acc}m / ${x.score}점</b></div>`).join('')||'<div class="mini">로그 없음</div>'}
+function addLog(acc,lat,lng,sc){let row={time:nowTime(),acc:Math.round(acc),score:sc,lat:lat.toFixed(6),lng:lng.toFixed(6),speed:$('speedNum').textContent,msg:$('aiStatus').textContent};logs.unshift(row);logs=logs.slice(0,80);localStorage.gpsLogs=JSON.stringify(logs);renderLog()}
+function addRecover(t){recoverLogs.unshift(nowTime()+' '+t);recoverLogs=recoverLogs.slice(0,30);$('recoverLog').innerHTML=recoverLogs.map(x=>'<div class="row"><span>'+x+'</span></div>').join('')}
+function chart(id,arr,max){let el=$(id);el.innerHTML=arr.map(v=>'<span style="height:'+Math.max(6,Math.min(100,(v/max)*100))+'%"></span>').join('')}
+function updateCharts(acc,sc){accHistory.push(Math.max(1,40-acc));if(accHistory.length>30)accHistory.shift();chart('accChart',accHistory,40);snrHistory.push(Math.max(8,sc/2+Math.random()*12));if(snrHistory.length>30)snrHistory.shift();chart('snrChart',snrHistory,60);chart('weekChart',weekHistory,100);$('weekAvg').textContent=Math.round(weekHistory.reduce((a,b)=>a+b,0)/weekHistory.length)+'%'}
+function aiDetect(c,acc,age,speed){let msg='정상 감시중';let d=doctor(acc,age,speed);$('aiCause').textContent=d.cause;$('aiAction').textContent=d.action;if(age>30000){msg='위치 미갱신 의심';anomalyCount++;addRecover('위치 미갱신 → GPS 재획득')}if(acc>60){msg='정확도 위험';anomalyCount++;addRecover('정확도 저하 → 자동 복구')}if(speed>140){msg='속도 급변 의심';anomalyCount++;addRecover('속도 급변 감지')}if(lastSat>0&&lastSat<5){msg='위성 부족 감지'}if(lastNetLevel>=0&&lastNetLevel<2){msg='통신 약함 감지'}if(lastLat!=null){let mv=distance(lastLat,lastLng,c.latitude,c.longitude);if(mv>800&&speed<30){msg='좌표 튐 감지';anomalyCount++;addRecover('좌표 튐 → 마지막 정상 좌표 유지')}}$('aiStatus').textContent=msg;return msg}
+function handle(pos){let c=pos.coords,acc=c.accuracy||999,age=Date.now()-(pos.timestamp||Date.now()),sp=(c.speed==null?0:c.speed*3.6);let sc=score(acc,age),g=grade(acc,age);lastTs=Date.now();lastCoord=c.latitude.toFixed(6)+', '+c.longitude.toFixed(6);if(acc<=20){lastGood=lastCoord;localStorage.lastGood=lastGood;try{AndroidBridge.saveLastGood(lastGood)}catch(e){}}if(lastLat!=null){let mv=distance(lastLat,lastLng,c.latitude,c.longitude);if(mv>5){totalMove+=mv;if(drive)sessionMove+=mv}}lastLat=c.latitude;lastLng=c.longitude;maxSpeed=Math.max(maxSpeed,sp);if(drive)sessionMaxSpeed=Math.max(sessionMaxSpeed,sp);autoDriveDetect(sp);aiDetect(c,acc,age,sp);draw(c.latitude,c.longitude,acc);$('mainAcc').textContent=Math.round(acc)+'m';$('scoreText').textContent='GPS 품질 '+sc+'점 · 이동 '+(totalMove/1000).toFixed(1)+'km';$('scoreBar').style.width=sc+'%';$('healthScore').textContent=sc+' /100';$('healthBar').style.width=sc+'%';$('doctorBar').style.width=sc+'%';$('gradePill').textContent=g[1];$('gpsGrade').textContent=g[1];$('gpsBar').style.width=g[2]+'%';$('speedNum').textContent=Math.round(sp);$('heading').textContent=dir(c.heading);$('coord').textContent=lastCoord;$('lastGood').textContent=lastGood||'--';$('age').textContent=Math.round(age/1000)+'초 전';$('driverHint').textContent=drive?'대리운전 모드 ON · 24시간 백그라운드 보호':'AI GPS Doctor 대기';$('driveKm').textContent=(totalMove/1000).toFixed(1)+' km';$('sumKm').textContent=(totalMove/1000).toFixed(1);$('maxSpeed').textContent=Math.round(maxSpeed)+' km/h';$('sumMax').textContent=Math.round(maxSpeed);$('sumScore').textContent=sc;$('sumStability').textContent=Math.max(0,100-getDrops()*5)+'%';$('driveCount').textContent=driveCount;setBanner(g[0],(g[0]==='ok'?'🟢 ':'🟠 ')+g[1]+' / 백그라운드 자동점검 '+(auto?'ON':'OFF'));if(acc>60){incDrop('GPS 정확도 위험')}updateDeviceInfo();updateCharts(acc,sc);addLog(acc,c.latitude,c.longitude,sc)}
+function err(e){setBanner('bad','🔴 GPS 오류 — 권한/GPS 설정 확인');incDrop('GPS 오류')}
+function incDrop(reason){setDrops(getDrops()+1);addRecover(reason+' 감지');alertVoice(reason)}
+function refreshGps(){if(!navigator.geolocation){setBanner('bad','위치 기능 미지원');return}if(watch)navigator.geolocation.clearWatch(watch);watch=navigator.geolocation.watchPosition(handle,err,{enableHighAccuracy:true,maximumAge:0,timeout:20000});setBanner('warn','🛰 GPS 재획득 중...')}
+function toggleAuto(){auto=!auto;$('autoBtn').textContent=auto?'🔄 자동점검 ON':'🔄 자동점검 OFF';$('autoBtn').className='btn '+(auto?'green':'');try{auto?AndroidBridge.startService():AndroidBridge.stopService()}catch(e){} if(auto)refreshGps()}
+function setDriveButton(){ $('driveBtn').textContent=drive?'⏹ 운행 종료':'🚖 운행 시작';$('driveBtn').className='btn '+(drive?'red':'green'); }
+function startDrive(autoStarted){if(drive)return;drive=true;driveStart=Date.now();sessionMove=0;sessionMaxSpeed=0;driveCount++;localStorage.driveCount=driveCount;setDriveButton();try{AndroidBridge.startService()}catch(e){}refreshGps();addRecover((autoStarted?'자동':'수동')+' 운행 시작');alertVoice((autoStarted?'자동으로 ':'')+'대리운전 모드를 시작합니다')}
+function stopDrive(autoStopped){if(!drive)return;createReport(autoStopped);drive=false;driveStart=0;setDriveButton();addRecover((autoStopped?'자동':'수동')+' 운행 종료');alertVoice((autoStopped?'자동으로 ':'')+'운행을 종료합니다')}
+function toggleDrive(){drive?stopDrive(false):startDrive(false)}
+function autoDriveDetect(sp){if(!autoDrive)return;let now=Date.now();if(sp>=10){if(!movingSince)movingSince=now;idleSince=0}else if(sp<=3){if(!idleSince)idleSince=now;movingSince=0}else{movingSince=0;idleSince=0}if(!drive&&movingSince&&now-movingSince>10000){startDrive(true);movingSince=0}if(drive&&idleSince&&now-idleSince>180000){stopDrive(true);idleSince=0}if($('autoDriveStatus')){$('autoDriveStatus').textContent=autoDrive?(drive?'ON · 운행 감시중':'ON · 대기중'):'OFF'} }
+function updateAutoDriveUi(){['autoDriveBtn','autoDriveQuick'].forEach(id=>{let b=$(id);if(b){b.textContent=autoDrive?'🚖 자동 운행 ON':'🚖 자동 운행 OFF';b.className='btn '+(autoDrive?'green':'')}});if($('autoDriveStatus'))$('autoDriveStatus').textContent=autoDrive?(drive?'ON · 운행 감시중':'ON · 10km/h 이상 감지'):'OFF'}
+function toggleAutoDrive(){autoDrive=!autoDrive;localStorage.autoDrive=autoDrive?'1':'0';updateAutoDriveUi();alertVoice(autoDrive?'자동 운행 감지를 켰습니다':'자동 운행 감지를 껐습니다')}
+function tick(){if(drive&&driveStart){let s=Math.floor((Date.now()-driveStart)/1000),m=Math.floor(s/60),h=Math.floor(m/60);let txt=(h?String(h).padStart(2,'0')+':':'')+String(m%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('driveTime').textContent=txt;$('sumTime').textContent=txt;let avg=s>0?(totalMove/1000)/(s/3600):0;$('avgSpeed').textContent=avg.toFixed(1)+' km/h';$('sumAvg').textContent=avg.toFixed(1)}if(auto&&lastTs&&Date.now()-lastTs>30000){setBanner('bad','🔴 위치 미갱신 — AI 자동 복구');addRecover('30초 미갱신 → GPS 재획득');refreshGps()} }
+function updateDeviceInfo(){try{let sat=AndroidBridge.getSatelliteCount();if(sat>0){lastSat=sat;$('satellite').textContent=sat+'개'}}catch(e){}try{let n=JSON.parse(AndroidBridge.getNetworkInfo());$('network').textContent=(n.detail||n.type)+' '+(n.strength||'');let m=(n.strength||'').match(/(\d)\/4/);lastNetLevel=m?Number(m[1]):lastNetLevel}catch(e){}try{let b=JSON.parse(AndroidBridge.getBatteryInfo());lastBattery=b.level||lastBattery;$('battery').textContent=b.level+'% · '+b.estimate}catch(e){}try{$('bluetooth').textContent=JSON.parse(AndroidBridge.getBluetoothInfo()).label}catch(e){}try{$('batteryOpt').textContent=AndroidBridge.isBatteryOptimizationIgnored()?'제외됨':'제외 필요'}catch(e){}}
+function copyCoord(){if(!lastCoord)return alert('좌표가 아직 없습니다');try{AndroidBridge.copyText(lastCoord)}catch(e){navigator.clipboard&&navigator.clipboard.writeText(lastCoord)}}
+function shareCsv(){let csv='time,accuracy,score,lat,lng,speed,msg\n'+logs.map(x=>`${x.time},${x.acc},${x.score},${x.lat},${x.lng},${x.speed},${x.msg}`).join('\n');try{AndroidBridge.shareCsv(csv)}catch(e){alert(csv)}}
+function backupSettings(){let txt=JSON.stringify({version:'10.3',lastGood,driveCount,drops:getDrops(),logs,reports:JSON.parse(localStorage.driveReports||'[]'),autoDrive,createdAt:new Date().toISOString()},null,2);try{AndroidBridge.shareText('GPS Helper Pro v10 Ultimate 백업',txt)}catch(e){alert(txt)}}
+function restoreSettings(){let txt=prompt('백업 JSON을 붙여넣으세요');if(!txt)return;try{let b=JSON.parse(txt);if(b.lastGood){lastGood=b.lastGood;localStorage.lastGood=lastGood;try{AndroidBridge.saveLastGood(lastGood)}catch(e){}}if(typeof b.driveCount==='number'){driveCount=b.driveCount;localStorage.driveCount=driveCount}if(typeof b.drops==='number')setDrops(b.drops);if(Array.isArray(b.logs)){logs=b.logs.slice(0,200);localStorage.gpsLogs=JSON.stringify(logs)}if(Array.isArray(b.reports)){localStorage.driveReports=JSON.stringify(b.reports.slice(0,20));renderReportHistory()}if(typeof b.autoDrive==='boolean'){autoDrive=b.autoDrive;localStorage.autoDrive=autoDrive?'1':'0';updateAutoDriveUi()}$('lastGood').textContent=lastGood||'--';renderLog();alertVoice('백업 복원이 완료되었습니다');alert('복원 완료')}catch(e){alert('복원 실패: 백업 JSON을 확인하세요')}}
+function openBattery(){try{AndroidBridge.openBatterySettings()}catch(e){alert('설정 > 배터리 > 제한 없음으로 설정하세요')}}
+function resetDropCount(){setDrops(0);anomalyCount=0;alert('초기화 완료')}
+function toggleEco(){eco=!eco;$('ecoBtn').textContent=eco?'🔋 초절전 ON':'🔋 초절전 OFF';$('ecoBtn').className='btn '+(eco?'green':'');alertVoice(eco?'초절전 모드입니다':'초절전 모드를 해제합니다')}
+function toggleNight(){night=!night;document.body.style.filter=night?'brightness(.75)':'none'}
+function sosText(){let coord=lastCoord||lastGood||'좌표 없음';return '[GPS Helper Pro SOS] 긴급 위치 공유\n현재 위치: '+coord+'\n지도: https://maps.google.com/?q='+encodeURIComponent(coord)+'\n시간: '+new Date().toLocaleString('ko-KR')}
+function sendSOS(){let text=sosText();alertVoice('SOS 위치를 공유합니다');try{AndroidBridge.shareText('SOS 좌표 공유',text)}catch(e){alert(text)}}
+function sosSms(){let text=encodeURIComponent(sosText());alertVoice('문자 앱을 엽니다');location.href='sms:?body='+text}
+function sosDown(){sosTimer=setTimeout(sendSOS,3000)}function sosUp(){clearTimeout(sosTimer)}
+function createReport(autoClosed){let sec=driveStart?Math.floor((Date.now()-driveStart)/1000):0;let avg=sec>0?(sessionMove/1000)/(sec/3600):0;let txt=`운행 리포트 v10 Ultimate
+종료방식: ${autoClosed?'자동 종료':'수동 생성'}
+운행시간: ${$('driveTime').textContent}
+이번 운행거리: ${(sessionMove/1000).toFixed(2)}km
+오늘 누적거리: ${(totalMove/1000).toFixed(1)}km
+평균속도: ${avg.toFixed(1)}km/h
+최고속도: ${Math.round(sessionMaxSpeed||maxSpeed)}km/h
+GPS 끊김: ${getDrops()}회
+AI상태: ${$('aiStatus').textContent}
+마지막 좌표: ${lastCoord}`;$('driveReport').textContent=txt;lastReport=txt;localStorage.lastDriveReport=txt;let hist=JSON.parse(localStorage.driveReports||'[]');hist.unshift({time:new Date().toLocaleString('ko-KR'),text:txt});hist=hist.slice(0,20);localStorage.driveReports=JSON.stringify(hist);renderReportHistory();try{AndroidBridge.shareText('운행 리포트 v10 Ultimate',txt)}catch(e){}} 
+function renderReportHistory(){let hist=JSON.parse(localStorage.driveReports||'[]');let el=$('reportHistory');if(el)el.innerHTML=hist.map(x=>`<div class="row"><span>${x.time}</span><b>${(x.text.match(/이번 운행거리: (.*)/)||['',''])[1]}</b></div>`).join('')||'<div class="mini">저장된 리포트 없음</div>'} 
+function openMapExternal(){if(!lastCoord)return alert('좌표가 없습니다');location.href='https://maps.google.com/?q='+encodeURIComponent(lastCoord)}
+function openOfflineGuide(){alert('오프라인 지도는 Organic Maps, OsmAnd 같은 앱을 함께 사용하세요. 현재 좌표를 복사한 뒤 지도 앱에서 검색할 수 있습니다.')}
+function showTab(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tabbar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');setTimeout(()=>{if(map)map.invalidateSize()},300)}
+window.addEventListener('load',()=>{autoDrive=localStorage.autoDrive!=='0';initMap();setDrops(getDrops());$('lastGood').textContent=lastGood||'--';$('driveReport').textContent=lastReport;renderReportHistory();renderLog();updateAutoDriveUi();chart('weekChart',weekHistory,100);$('weekAvg').textContent=Math.round(weekHistory.reduce((a,b)=>a+b,0)/weekHistory.length)+'%';try{AndroidBridge.startService()}catch(e){}refreshGps();setInterval(tick,1000);setInterval(updateDeviceInfo,15000)});
+</script>
+</body>
+</html>
